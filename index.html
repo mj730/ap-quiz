@@ -3,21 +3,21 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Araling Panlipunan - Vintage Academic Quiz</title>
+    <title>Araling Panlipunan - Premium Interactive Quiz</title>
     <style>
         :root {
-            --primary: #1b434d;     /* Deep Antique Teal */
-            --accent: #c49a45;      /* Historical Muted Gold */
-            --bg-canvas: #f3ede2;   /* Vintage Aged Paper / Cream Parchment */
-            --card-bg: #fbf9f4;     /* Off-white Book Page */
-            --text-main: #2b261f;   /* Dark Sepia Charcoal */
-            --text-muted: #6e6557;  /* Muted Soft Sepia */
+            --primary: #113f48;     /* Deep Malachite / Overcast Teal */
+            --accent: #dca842;      /* Golden Sun / Brass */
+            --bg-canvas: #f2e9dc;   /* Antique Canvas Paper */
+            --card-bg: #fffbf5;     /* Premium Textured Page */
+            --text-main: #2d251e;   /* Deep Charcoal Earth */
+            --text-muted: #73675a;  /* Roasted Coffee Accent */
             
-            /* Classy, faded vintage Kahoot-style matte options */
-            --v-red: #af4439;       /* Crimson Rust */
-            --v-blue: #3a6073;      /* Slate Navy Blue */
-            --v-yellow: #b5892c;    /* Ochre Amber Gold */
-            --v-green: #4a6b53;     /* Muted Sage/Forest Green */
+            /* Enhanced Vibrant Vintage Palette (Highly engaging for students) */
+            --v-red: #c94a3a;       /* Terracotta / Brick Red */
+            --v-blue: #2e607a;      /* Deep Maritime Blue */
+            --v-yellow: #ca9321;    /* Deep Ochre / Mustard */
+            --v-green: #3b7a57;     /* Amazon / Rice Field Green */
         }
 
         * {
@@ -34,44 +34,48 @@
             min-height: 100vh;
             display: flex;
             flex-direction: column;
-            background-image: radial-gradient(rgba(0,0,0,0.03) 1px, transparent 0);
-            background-size: 24px 24px;
+            /* Subtle grid overlay to mimic woven canvas or old maps */
+            background-image: 
+                linear-gradient(rgba(45, 37, 30, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(45, 37, 30, 0.03) 1px, transparent 1px);
+            background-size: 20px 20px;
         }
 
-        /* Classic Academic Fine Line Border */
+        /* Top Bar Frame */
         .academic-frame {
-            border-top: 5px solid var(--primary);
-            border-bottom: 2px solid var(--accent);
+            height: 8px;
+            background: linear-gradient(90deg, var(--primary) 0%, var(--accent) 50%, var(--primary) 100%);
             width: 100%;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
         }
 
         header {
             background-color: var(--primary);
-            color: #f7f2e8;
-            padding: 25px;
+            color: #fcf8f2;
+            padding: 30px 15px;
             text-align: center;
-            box-shadow: inset 0 -5px 10px rgba(0,0,0,0.15);
-            position: relative;
+            box-shadow: inset 0 -8px 16px rgba(0,0,0,0.25), 0 4px 10px rgba(0,0,0,0.1);
+            border-bottom: 3px solid var(--accent);
         }
 
         header h1 {
-            font-size: 1.8rem;
+            font-size: 2rem;
             font-weight: 700;
-            letter-spacing: 1px;
-            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+            letter-spacing: 1.5px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.4);
         }
 
-        /* Vintage Segmented Menu Tabs */
+        /* Menu Navigation */
         nav {
             display: flex;
-            max-width: 480px;
+            max-width: 500px;
             width: 90%;
-            margin: -15px auto 0 auto;
+            margin: -20px auto 0 auto;
             background: var(--card-bg);
-            border-radius: 4px;
-            padding: 3px;
-            box-shadow: 0 4px 15px rgba(43, 38, 31, 0.1);
-            border: 1px solid var(--accent);
+            border-radius: 8px;
+            padding: 4px;
+            box-shadow: 0 8px 24px rgba(45, 37, 30, 0.15);
+            border: 2px solid var(--accent);
             z-index: 10;
         }
 
@@ -79,248 +83,320 @@
             background: none;
             border: none;
             color: var(--text-muted);
-            padding: 10px;
-            font-size: 0.95rem;
+            padding: 12px;
+            font-size: 1rem;
             font-weight: bold;
             cursor: pointer;
             flex: 1;
             text-align: center;
-            border-radius: 2px;
+            border-radius: 4px;
             transition: all 0.2s ease;
         }
 
         .tab-btn.active {
-            color: #f7f2e8;
+            color: #fcf8f2;
             background-color: var(--primary);
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.2);
         }
 
-        /* Container Layout */
+        /* Main Area Layout */
         main {
             flex: 1;
-            padding: 35px 20px;
-            max-width: 650px;
+            padding: 40px 20px;
+            max-width: 680px;
             width: 100%;
             margin: 0 auto;
         }
 
         .view {
             display: none;
-            animation: fadeInPage 0.3s ease-out forwards;
+            animation: slideUpFade 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
         }
 
         .view.active {
             display: block;
         }
 
-        @keyframes fadeInPage {
-            from { opacity: 0; transform: scale(0.99); }
-            to { opacity: 1; transform: scale(1); }
+        @keyframes slideUpFade {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
-        /* Minimalist Clean Sun Crest (No Baybayin) */
-        .sun-crest {
-            width: 60px;
-            height: 60px;
+        /* Glorious Animated 8-Rayed Sun Crest */
+        .sun-crest-container {
+            margin: 15px auto 25px auto;
+            width: 85px;
+            height: 85px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: slowRotate 25s linear infinite;
+        }
+        .sun-core {
+            width: 36px;
+            height: 36px;
             background: var(--accent);
             border-radius: 50%;
-            margin: 10px auto 20px auto;
-            position: relative;
-            box-shadow: 0 0 0 4px var(--bg-canvas), 0 0 0 6px var(--accent);
+            z-index: 5;
+            box-shadow: 0 0 15px rgba(220, 168, 66, 0.5);
+            border: 2px solid #fff;
         }
-        .sun-crest::before, .sun-crest::after {
-            content: '';
+        .sun-rays {
             position: absolute;
-            top: 0; left: 0; right: 0; bottom: 0;
-            background: var(--accent);
-            border-radius: 30%;
-            transform: rotate(30deg);
+            width: 100%;
+            height: 100%;
         }
-        .sun-crest::after { transform: rotate(60deg); }
+        .ray-line {
+            position: absolute;
+            top: 0; left: 39px;
+            width: 7px;
+            height: 85px;
+            background: linear-gradient(to bottom, transparent, var(--accent) 20%, var(--accent) 80%, transparent);
+        }
+        .ray-line:nth-child(2) { transform: rotate(45deg); }
+        .ray-line:nth-child(3) { transform: rotate(90deg); }
+        .ray-line:nth-child(4) { transform: rotate(135deg); }
 
-        /* Elegant Antique Panuto Banner */
-        .panuto-box {
-            background-color: #eaddca;
-            border: 1px solid var(--accent);
-            padding: 15px 20px;
-            margin-bottom: 25px;
-            border-radius: 4px;
-            font-size: 0.95rem;
-            line-height: 1.5;
-            color: var(--text-main);
-            text-align: justify;
-            box-shadow: inset 0 0 10px rgba(0,0,0,0.03);
+        @keyframes slowRotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
         }
 
-        /* Vintage Formal Book Cards */
+        /* AP Geometric Landscape Elements (CSS mountain silhouette inside welcome screen) */
+        .landscape-silhouette {
+            height: 50px;
+            background: linear-gradient(135deg, transparent 50%, rgba(17, 63, 72, 0.06) 50%),
+                        linear-gradient(-135deg, transparent 50%, rgba(17, 63, 72, 0.06) 50%);
+            background-size: 80px 100%;
+            background-repeat: repeat-x;
+            margin-bottom: 20px;
+        }
+
+        /* Elegant Antique Classroom Framed Box */
         .card {
             background: var(--card-bg);
-            padding: 30px;
-            border-radius: 4px;
-            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
-            border: 1px solid #dcd3c4;
+            padding: 35px 30px;
+            border-radius: 12px;
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.08), 0 2px 4px rgba(0,0,0,0.02);
+            border: 2px solid #dfd6c6;
             position: relative;
         }
+        /* Double inner-border for a textbook/document look */
+        .card::after {
+            content: '';
+            position: absolute;
+            top: 6px; left: 6px; right: 6px; bottom: 6px;
+            border: 1px dashed #cfc3b0;
+            border-radius: 8px;
+            pointer-events: none;
+        }
 
-        /* Classic Inputs & Buttons */
+        /* High Visibility Panuto Banner */
+        .panuto-box {
+            background-color: #e6ded1;
+            border: 2px solid var(--primary);
+            padding: 16px 22px;
+            margin-bottom: 25px;
+            border-radius: 8px;
+            font-size: 1rem;
+            line-height: 1.5;
+            color: var(--text-main);
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.04);
+            font-weight: bold;
+        }
+
+        /* Inputs & Game Buttons */
         input[type="text"] {
             width: 100%;
-            padding: 12px 15px;
-            font-size: 1rem;
-            border: 1px solid #bdaf9a;
-            border-radius: 2px;
+            padding: 14px 18px;
+            font-size: 1.05rem;
+            border: 2px solid #c4b9a6;
+            border-radius: 6px;
             margin-bottom: 25px;
             background-color: #fffdfa;
             color: var(--text-main);
+            text-align: center;
             font-family: sans-serif;
+            z-index: 2;
+            position: relative;
         }
         input[type="text"]:focus {
             border-color: var(--primary);
-            box-shadow: 0 0 5px rgba(27, 67, 77, 0.2);
+            box-shadow: 0 0 0 4px rgba(17, 63, 72, 0.15);
             outline: none;
         }
 
+        /* Pulse Animated Action Button */
         .btn-block {
             width: 100%;
             background-color: var(--primary);
-            color: #f7f2e8;
-            border: 1px solid var(--accent);
-            padding: 15px;
-            font-size: 1.05rem;
+            color: #fcf8f2;
+            border: 2px solid var(--accent);
+            padding: 16px;
+            font-size: 1.15rem;
             font-weight: bold;
-            border-radius: 2px;
+            border-radius: 6px;
             cursor: pointer;
-            transition: background 0.2s;
+            transition: all 0.2s ease;
             letter-spacing: 0.5px;
+            z-index: 2;
+            position: relative;
+            animation: callToActionPulse 2s infinite;
         }
         .btn-block:hover {
-            background-color: #123037;
+            background-color: #0b292f;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(17, 63, 72, 0.3);
+            animation: none; /* Stop pulsing on hover */
         }
 
-        /* Quiz Timer Styling */
+        @keyframes callToActionPulse {
+            0% { box-shadow: 0 0 0 0 rgba(220, 168, 66, 0.5); }
+            70% { box-shadow: 0 0 0 12px rgba(220, 168, 66, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(220, 168, 66, 0); }
+        }
+
+        /* Timer Bar Setup */
         .timer-container {
             width: 100%;
-            background-color: #dcd3c4;
-            height: 5px;
-            border-radius: 2px;
+            background-color: #e6ded1;
+            height: 8px;
+            border-radius: 4px;
             overflow: hidden;
             margin-bottom: 25px;
+            border: 1px solid rgba(0,0,0,0.05);
         }
         .timer-bar {
             width: 100%;
             height: 100%;
-            background-color: var(--v-red);
+            background: linear-gradient(90deg, var(--v-red), #e0311e);
             transition: width 1s linear;
         }
 
         .question-text {
-            font-size: 1.4rem;
+            font-size: 1.45rem;
             font-weight: bold;
-            line-height: 1.4;
+            line-height: 1.45;
             margin-bottom: 30px;
             text-align: center;
             color: var(--primary);
+            padding: 0 10px;
         }
 
+        /* Grid for Options buttons */
         .options-grid {
             display: grid;
             grid-template-columns: 1fr;
-            gap: 15px;
+            gap: 16px;
+            z-index: 2;
+            position: relative;
         }
         @media(min-width: 480px) {
             .options-grid { grid-template-columns: 1fr 1fr; }
         }
 
-        /* Beautiful Vintage Kahoot Buttons */
+        /* Beautiful matte highly engaging selection elements */
         .option-btn {
-            border: 1px solid rgba(0,0,0,0.15);
-            color: #f7f2e8;
-            padding: 20px 15px;
-            font-size: 1rem;
+            border: 1px solid rgba(0,0,0,0.1);
+            color: #fcf8f2;
+            padding: 22px 18px;
+            font-size: 1.05rem;
             font-weight: bold;
-            border-radius: 4px;
+            border-radius: 8px;
             cursor: pointer;
             display: flex;
             align-items: center;
             text-align: left;
-            transition: transform 0.1s, filter 0.2s;
-            box-shadow: 0 3px 6px rgba(0,0,0,0.08);
+            transition: transform 0.15s cubic-bezier(0.175, 0.885, 0.32, 1.275), filter 0.2s;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
         }
         .option-btn:hover {
-            filter: brightness(1.08);
-            transform: translateY(-1px);
+            filter: brightness(1.1);
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.15);
         }
-        .option-btn:active { transform: translateY(0); }
         
-        .option-btn.opt-A { background-color: var(--v-red); }
-        .option-btn.opt-B { background-color: var(--v-blue); }
-        .option-btn.opt-C { background-color: var(--v-yellow); }
-        .option-btn.opt-D { background-color: var(--v-green); }
+        .option-btn.opt-A { background: linear-gradient(135deg, var(--v-red), #9c3226); }
+        .option-btn.opt-B { background: linear-gradient(135deg, var(--v-blue), #1e4357); }
+        .option-btn.opt-C { background: linear-gradient(135deg, var(--v-yellow), #a07314); }
+        .option-btn.opt-D { background: linear-gradient(135deg, var(--v-green), #2c5c41); }
 
         .shape-indicator {
-            margin-right: 12px;
-            font-size: 0.85rem;
-            background: rgba(0, 0, 0, 0.15);
-            width: 26px;
-            height: 26px;
+            margin-right: 14px;
+            font-size: 0.9rem;
+            background: rgba(255, 255, 255, 0.2);
+            width: 28px;
+            height: 28px;
             display: flex;
             align-items: center;
             justify-content: center;
-            border-radius: 3px;
+            border-radius: 6px;
             flex-shrink: 0;
-            border: 1px solid rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
         }
 
-        /* Clean Classic Table Style */
+        /* Tables & Charts */
         table {
             width: 100%;
-            border-collapse: collapse;
+            border-collapse: separate;
+            border-spacing: 0 6px;
             margin-top: 15px;
+            z-index: 2;
+            position: relative;
         }
         th { 
             background-color: var(--primary); 
-            color: #f7f2e8; 
+            color: #fcf8f2; 
             font-weight: bold; 
-            padding: 12px;
-            border: 1px solid var(--accent);
+            padding: 14px;
+            border-radius: 4px;
         }
         td {
-            padding: 12px;
-            border: 1px solid #dcd3c4;
+            padding: 14px;
             background-color: #fffdfa;
+            border-top: 1px solid #eaddca;
+            border-bottom: 1px solid #eaddca;
         }
-        tr:nth-child(even) td { background-color: #f6f1e7; }
+        td:first-child { border-left: 1px solid #eaddca; border-radius: 6px 0 0 6px; }
+        td:last-child { border-right: 1px solid #eaddca; border-radius: 0 6px 6px 0; }
 
-        /* Profile & Score Hub */
+        /* Stats Profiles */
         .stats-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 15px;
+            gap: 16px;
             margin-top: 20px;
+            z-index: 2;
+            position: relative;
         }
         .stat-card {
             background: #fffdfa;
-            border: 1px solid #dcd3c4;
-            padding: 15px;
+            border: 1px solid #dfd6c6;
+            padding: 18px;
             text-align: center;
-            border-radius: 2px;
+            border-radius: 6px;
         }
         .stat-card span {
             display: block;
-            font-size: 1.5rem;
+            font-size: 1.6rem;
             font-weight: bold;
             color: var(--primary);
-            margin-top: 5px;
+            margin-top: 6px;
         }
         .badge-display {
             text-align: center;
-            font-size: 1.1rem;
+            font-size: 1.15rem;
             font-weight: bold;
             color: #845e1b;
             margin-top: 25px;
-            padding: 15px;
-            border-radius: 4px;
+            padding: 16px;
+            border-radius: 6px;
             background: #f7eedb;
-            border: 1px dashed var(--accent);
+            border: 2px dashed var(--accent);
+            z-index: 2;
+            position: relative;
         }
     </style>
 </head>
@@ -340,17 +416,21 @@
     <main>
         <div id="home-view" class="view active">
             <div class="card" style="text-align: center;">
-                <div class="sun-crest"></div>
-                <h2 style="font-size: 1.5rem; margin-bottom: 12px;">Pagsusulit sa Araling Panlipunan</h2>
-                <p style="margin-bottom: 25px; color: var(--text-muted); font-size: 0.95rem; line-height: 1.5;">Ipasok ang iyong pangalan sa ibaba upang simulan ang pagsusulit ukol sa katangiang pisikal at kultura ng Pilipinas.</p>
-                <input type="text" id="username-input" placeholder="Isulat ang iyong pangalan...">
-                <button class="btn-block" onclick="startQuiz()">Magsimula ng Laro</button>
+                <div class="sun-crest-container">
+                    <div class="sun-rays"><div class="ray-line"></div><div class="ray-line"></div><div class="ray-line"></div><div class="ray-line"></div></div>
+                    <div class="sun-core"></div>
+                </div>
+                <h2 style="font-size: 1.6rem; margin-bottom: 10px; color: var(--primary);">Pagsusulit sa Araling Panlipunan</h2>
+                <div class="landscape-silhouette"></div>
+                <p style="margin-bottom: 25px; color: var(--text-muted); font-size: 1rem; line-height: 1.5; padding: 0 10px;">Ipasok ang iyong pangalan sa ibaba upang simulan ang makulay na hamon ukol sa katangiang pisikal at yaman ng ating kultura.</p>
+                <input type="text" id="username-input" placeholder="Isulat ang iyong pangalan mag-aaral...">
+                <button class="btn-block" onclick="startQuiz()">Magsimula ng Laro 🚀</button>
             </div>
         </div>
 
         <div id="quiz-view" class="view">
             <div class="panuto-box">
-                <strong>Panuto:</strong> Basahin at unawaing mabuti ang bawat tanong. Piliin ang titik ng tamang sagot at isulat o i-shade ang iyong sagot sa sagutang papel.
+                Panuto: Basahin at unawaing mabuti ang bawat tanong. Piliin ang titik ng tamang sagot at isulat o i-shade ang iyong sagot sa sagutang papel.
             </div>
             
             <div class="timer-container">
@@ -358,7 +438,7 @@
             </div>
 
             <div class="card">
-                <div id="question-number" style="font-weight: bold; color: var(--text-muted); font-size: 0.85rem; text-transform: uppercase; margin-bottom: 10px; letter-spacing: 0.5px;">Tanong 1 ng 10</div>
+                <div id="question-number" style="font-weight: bold; color: var(--text-muted); font-size: 0.85rem; text-transform: uppercase; margin-bottom: 12px; letter-spacing: 0.8px;">Tanong 1 ng 10</div>
                 <div id="question-text" class="question-text">Ikinakarga ang tanong...</div>
                 
                 <div class="options-grid">
@@ -372,7 +452,7 @@
 
         <div id="leaderboards-view" class="view">
             <div class="card">
-                <h2 style="font-size: 1.4rem; text-align: center; margin-bottom: 20px;">🏆 Talaan ng mga Nakuhang Puntos</h2>
+                <h2 style="font-size: 1.5rem; text-align: center; margin-bottom: 20px; color: var(--primary);">🏆 Talaan ng mga Pinakamataas na Puntos</h2>
                 <table>
                     <thead>
                         <tr>
@@ -389,12 +469,12 @@
 
         <div id="profile-view" class="view">
             <div class="card">
-                <h2 style="text-align: center; margin-bottom: 5px;">👤 Tala ng Mag-aaral</h2>
-                <h3 id="profile-name" style="text-align:center; font-size: 1.3rem; color: var(--primary); margin-bottom: 15px;">Bisita</h3>
+                <h2 style="text-align: center; margin-bottom: 5px; color: var(--primary);">👤 Kasaysayan ng Mag-aaral</h2>
+                <h3 id="profile-name" style="text-align:center; font-size: 1.4rem; color: var(--accent); margin-bottom: 15px;">Bisita</h3>
                 
                 <div class="stats-grid">
                     <div class="stat-card">Nasagutang Laro <span id="stat-games">0</span></div>
-                    <div class="stat-card">Mataas na Puntos <span id="stat-highscore">0</span></div>
+                    <div class="stat-card">Pinakamataas na Puntos <span id="stat-highscore">0</span></div>
                 </div>
 
                 <div id="badge-box" class="badge-display">
@@ -404,7 +484,7 @@
         </div>
     </main>
 
-    <div class="academic-frame" style="margin-top: auto;"></div>
+    <div class="academic-frame" style="margin-top: auto; height: 5px;"></div>
 
     <script>
         const quizData = [
@@ -527,39 +607,4 @@
             
             dataBody.innerHTML = "";
             if(scoresList.length === 0) {
-                dataBody.innerHTML = `<tr><td colspan="3" style="text-align:center; color:var(--text-muted);">Wala pang naitalang score.</td></tr>`;
-                return;
-            }
-
-            scoresList.forEach((entry, index) => {
-                let rankCrown = index === 0 ? "🥇" : index === 1 ? "🥈" : index === 2 ? "🥉" : `${index + 1}`;
-                dataBody.innerHTML += `
-                    <tr>
-                        <td><strong>${rankCrown}</strong></td>
-                        <td>${escapeHtml(entry.name)}</td>
-                        <td><strong>${entry.finalScore}</strong></td>
-                    </tr>
-                `;
-            });
-        }
-
-        function loadProfile() {
-            document.getElementById('profile-name').innerText = currentPlayer;
-            let profileStats = JSON.parse(localStorage.getItem(`ap_prof_${currentPlayer}`)) || { games: 0, high: 0 };
-            
-            document.getElementById('stat-games').innerText = profileStats.games;
-            document.getElementById('stat-highscore').innerText = profileStats.high;
-
-            let badge = "Baguhan (Explorer)";
-            if(profileStats.high > 800) badge = "Gat (Elite Scholar)";
-            if(profileStats.high > 1800) badge = "Lakan (Grand Master)";
-            
-            document.getElementById('badge-box').innerText = `Gawad Titulo: ${badge}`;
-        }
-
-        function escapeHtml(text) {
-            return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-        }
-    </script>
-</body>
-</html>
+                dataBody.innerHTML = `<tr><td colspan="3" style="text-align:center; color:var(--text-muted);">Wala pang naitalang
